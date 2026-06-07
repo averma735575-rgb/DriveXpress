@@ -16,7 +16,7 @@ app.get("/", (req, res) => {
     res.send("DriveXpress Backend Running 🚀");
 });
 mongoose.connect(MONGO_URI)
-    .then(() => console.log("MongoDB Database se connection successful ho gaya! ✅"))
+    .then(() => console.log("MongoDB Database se ab connection successful ho gaya! ✅"))
     .catch((err) => console.log("DB Connection Error: ", err));
 
 // Routes Link karein
