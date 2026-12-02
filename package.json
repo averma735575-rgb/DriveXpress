@@ -1,0 +1,12 @@
+{
+  "name": "car-rental",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "frontend": "npm --prefix DriveXpress run dev",
+    "backend": "node backend/server.js",
+    "build": "npm --prefix DriveXpress run build",
+    "lint": "npm --prefix DriveXpress run lint"
+  }
+}

@@ -1,0 +1,4 @@
+.car-photo { display:block; width:100%; height:100%; }
+.booking-heading .car-photo { flex:0 0 auto; width:100px; height:76px; }
+.fleet-list .car-photo { width:58px; height:45px; }
+@media(max-width:720px){.booking-heading .car-photo{width:80px}}

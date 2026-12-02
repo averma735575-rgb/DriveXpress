@@ -1,0 +1,10 @@
+.car-card { background:#fff; border:1px solid #dfe4df; border-radius:18px; overflow:hidden; transition:.25s ease; }
+.car-card:hover { transform:translateY(-5px); box-shadow:0 18px 40px #17211b16; }
+.car-image-wrap { height:230px; position:relative; overflow:hidden; background:#f5f6f3; }
+.car-image-wrap img { width:100%; height:100%; padding:8px; box-sizing:border-box; object-fit:contain; transition:.4s; }
+.car-image-wrap img.car-image--filled { padding:0; object-fit:cover; }
+.car-image-wrap span { position:absolute; top:14px; left:14px; background:#fff; padding:6px 10px; border-radius:999px; font-size:.72rem; font-weight:800; }
+.car-image-wrap .car-favorite{position:absolute;top:12px;right:12px;width:38px;height:38px;padding:0;border:1px solid #e4e8e5;border-radius:50%;background:#fff;color:#7b8580;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 3px 10px #0001}.car-image-wrap .car-favorite.saved{color:#ff5733}.car-favorite-message{display:block;margin-top:-12px;margin-bottom:12px;color:#1d6048;font-size:11px}
+.car-body { padding:20px; }.car-body h3 { margin:0; font:800 1.25rem 'Manrope'; }
+.features { display:flex; gap:12px; color:#69736d; font-size:.75rem; margin:12px 0 22px; }
+.card-footer { display:flex; align-items:end; justify-content:space-between; gap:10px; }.card-footer p{margin:0}.card-footer strong{font-size:1.3rem}.card-footer small{color:#69736d}.card-footer button{border:0;background:#1f6146;color:#fff;border-radius:9px;padding:10px 12px;font-weight:700;cursor:pointer}
