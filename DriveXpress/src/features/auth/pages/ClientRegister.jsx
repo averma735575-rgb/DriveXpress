@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { API } from '../../../services/api';
 import './ClientAuth.css';
-const API = 'http://localhost:5000/api';
 
 export default function ClientRegister() {
   const navigate = useNavigate();

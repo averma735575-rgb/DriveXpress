@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { API } from '../../../services/api';
 import './ClientAuth.css';
-const API='http://localhost:5000/api';
 export default function Recovery({ kind='password' }) {
   const [email,setEmail]=useState('');const [phone,setPhone]=useState('');const [otp,setOtp]=useState('');const [password,setPassword]=useState('');const [confirm,setConfirm]=useState('');const [sent,setSent]=useState(false);const [result,setResult]=useState('');const [error,setError]=useState('');const [busy,setBusy]=useState(false);
   const forgotEmail=kind==='email';

@@ -1,4 +1,5 @@
 const jwt = require('jsonwebtoken');
+const mongoose = require('mongoose');
 const User = require('../models/User');
 const UserSession = require('../models/UserSession');
 
@@ -16,6 +17,9 @@ exports.protect = async (req, res, next) => {
         if ((decoded.tokenVersion || 0) !== (req.user.tokenVersion || 0)) return res.status(401).json({ message: 'Session has been signed out.' });
         next();
     } catch {
+        if (mongoose.connection.readyState !== 1) {
+            return res.status(503).json({ message: 'Database is unavailable. Please try again shortly.' });
+        }
         res.status(401).json({ message: 'Session expired. Please login again.' });
     }
 };

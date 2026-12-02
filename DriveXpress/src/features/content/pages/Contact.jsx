@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { contactDetails } from '../../../shared/config/contact';
+import { API } from '../../../services/api';
 import './Contact.css';
-
-const API = 'http://localhost:5000/api';
 
 function ContactIcon({ type }) {
   const icons = {

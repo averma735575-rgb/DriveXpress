@@ -38,7 +38,7 @@ function decryptTotpSecret(envelope) {
 }
 
 // REGISTER LOGIC
-exports.registerUser = async (req, res) => {
+exports.registerUser = async (req, res, next) => {
     // Yahan humne phone aur city ko add kar diya hai
     const { name, phone, city, email, password } = req.body;
     try {
@@ -58,12 +58,12 @@ exports.registerUser = async (req, res) => {
         await user.save();
         res.status(201).json({ message: "Register successfully ho gaya! Ab aap login kar sakte hain." });
     } catch (err) {
-        res.status(500).json({ error: err.message });
+        next(err);
     }
 };
 
 // LOGIN LOGIC
-exports.loginUser = async (req, res) => {
+exports.loginUser = async (req, res, next) => {
     const { email, password } = req.body;
     try {
         if (!email || !password) return res.status(400).json({ message: 'Email and password are required.' });
@@ -91,7 +91,7 @@ exports.loginUser = async (req, res) => {
         await SecurityAuditLog.create({ user: user._id, action: 'login', ip: req.ip, userAgent: req.get('user-agent')?.slice(0, 300) });
         res.json({ token, user: { name: user.name, email: user.email, isAdmin: user.isAdmin, profilePicture: user.profilePicture }, message: "Login successful!" });
     } catch (err) {
-        res.status(500).json({ error: err.message });
+        next(err);
     }
 };
 
@@ -107,7 +107,7 @@ exports.sendRegistrationCode = async (req, res) => {
         if (!alreadyUsed) await issueOtp({ target: normalized, purpose: channel === 'email' ? 'verify_email' : 'verify_phone', channel });
         res.status(202).json({ message: 'If the contact can be used for registration and delivery is configured, a code will arrive shortly.' });
     } catch (error) {
-        console.error('Registration verification delivery failed:', error.message);
+        console.error('Registration verification delivery failed.', { error: error.name, code: error.code });
         res.status(202).json({ message: 'If the contact can be used for registration and delivery is configured, a code will arrive shortly.' });
     }
 };

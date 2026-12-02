@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { API } from '../../services/api';
 import './Footer.css';
 
 const categories = ['SUV', 'EV', 'Sedan', 'Hatchback'];
 
 function Footer({ onSelectCategory }) {
   const [settings, setSettings] = useState({});
-  useEffect(() => { fetch('http://localhost:5000/api/site-settings').then((response) => response.ok ? response.json() : {}).then(setSettings).catch(() => {}); }, []);
+  useEffect(() => { fetch(`${API}/site-settings`).then((response) => response.ok ? response.json() : {}).then(setSettings).catch(() => {}); }, []);
   return <footer className="site-footer">
     <div className="footer-main">
       <section className="footer-brand" id="about-us">

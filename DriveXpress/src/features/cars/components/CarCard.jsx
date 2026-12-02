@@ -2,12 +2,13 @@ import './CarCard.css';
 import CarImage from './CarImage';
 import { useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
+import { API } from '../../../services/api';
 
 function CarCard({ car, onBook }) {
   const navigate=useNavigate();const [saved,setSaved]=useState(false);const [message,setMessage]=useState('');
   const fillCarImage = ['Hyundai i20', 'Maruti Suzuki Baleno'].includes(car.name);
-  useEffect(()=>{const token=localStorage.getItem('token')||sessionStorage.getItem('token');if(!token)return;fetch('http://localhost:5000/api/account/wishlist',{headers:{Authorization:`Bearer ${token}`}}).then(r=>r.ok?r.json():[]).then(list=>setSaved(list.some(item=>item._id===car._id))).catch(()=>{});},[car._id]);
-  const toggleWishlist=async()=>{const token=localStorage.getItem('token')||sessionStorage.getItem('token');if(!token){navigate('/login');return;}try{const response=await fetch(`http://localhost:5000/api/account/wishlist/${car._id}`,{method:saved?'DELETE':'PUT',headers:{Authorization:`Bearer ${token}`}});if(!response.ok)throw new Error('Could not update wishlist.');setSaved(!saved);setMessage(saved?'Removed from wishlist':'Saved to wishlist');}catch(e){setMessage(e.message);}};
+  useEffect(()=>{const token=localStorage.getItem('token')||sessionStorage.getItem('token');if(!token)return;fetch(`${API}/account/wishlist`,{headers:{Authorization:`Bearer ${token}`}}).then(r=>r.ok?r.json():[]).then(list=>setSaved(list.some(item=>item._id===car._id))).catch(()=>{});},[car._id]);
+  const toggleWishlist=async()=>{const token=localStorage.getItem('token')||sessionStorage.getItem('token');if(!token){navigate('/login');return;}try{const response=await fetch(`${API}/account/wishlist/${car._id}`,{method:saved?'DELETE':'PUT',headers:{Authorization:`Bearer ${token}`}});if(!response.ok)throw new Error('Could not update wishlist.');setSaved(!saved);setMessage(saved?'Removed from wishlist':'Saved to wishlist');}catch(e){setMessage(e.message);}};
 
   return <article className="car-card">
     <div className="car-image-wrap">

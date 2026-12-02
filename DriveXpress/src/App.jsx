@@ -12,9 +12,8 @@ import Account from './features/account/pages/Account';
 import About from './features/content/pages/About';
 import Contact from './features/content/pages/Contact';
 import Footer from './shared/components/Footer';
+import { API } from './services/api';
 import './App.css';
-
-const API = 'http://localhost:5000/api';
 
 function Home({ search, setSearch, category, sortLow, setSortLow }) {
   const [cars, setCars] = useState([]);

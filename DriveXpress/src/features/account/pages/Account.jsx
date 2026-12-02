@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import CarImage from '../../cars/components/CarImage';
+import { API } from '../../../services/api';
 import './Account.css';
 
-const API='http://localhost:5000/api';
 const items=[['profile','My Profile'],['bookings','My Bookings'],['wishlist','Wishlist'],['payments','Payments & Transactions'],['documents','My Documents'],['addresses','Saved Addresses'],['notifications','Notifications'],['support','Help & Support'],['settings','Account Settings']];
 const token=()=>localStorage.getItem('token')||sessionStorage.getItem('token');
 const money=(v)=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(Number(v)||0);

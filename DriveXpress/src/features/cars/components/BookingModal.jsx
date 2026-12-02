@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import CarImage from './CarImage';
+import { API } from '../../../services/api';
 
-const API = 'http://localhost:5000/api';
 const localDate = (hours = 1) => {
   const date = new Date(Date.now() + hours * 3600000);
   date.setMinutes(date.getMinutes() - date.getTimezoneOffset());

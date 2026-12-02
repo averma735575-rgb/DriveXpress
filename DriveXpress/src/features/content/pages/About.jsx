@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import CarImage from '../../cars/components/CarImage';
+import { API } from '../../../services/api';
 import './About.css';
 
 const benefits = [
@@ -33,7 +34,7 @@ function BenefitIcon({ name }) {
 
 function About() {
   const [settings, setSettings] = useState({});
-  useEffect(() => { fetch('http://localhost:5000/api/site-settings').then((response) => response.ok ? response.json() : {}).then(setSettings).catch(() => {}); }, []);
+  useEffect(() => { fetch(`${API}/site-settings`).then((response) => response.ok ? response.json() : {}).then(setSettings).catch(() => {}); }, []);
   return <main className="about-page">
     <section className="about-hero">
       <div className="about-hero-content">

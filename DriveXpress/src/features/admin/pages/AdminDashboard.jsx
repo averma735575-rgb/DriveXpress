@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import CarImage from '../../cars/components/CarImage';
+import { API } from '../../../services/api';
 import './AdminDashboard.css';
 
-const API = 'http://localhost:5000/api';
 const navItems = [
   ['overview', 'Dashboard', 'grid'], ['cars', 'Manage Cars', 'car'], ['bookings', 'Car Bookings', 'calendar'],
   ['customers', 'Manage Customers', 'people'], ['categories', 'Car Categories', 'layers'], ['drivers', 'Manage Drivers', 'steering'],

@@ -3,6 +3,8 @@ const Booking = require('../models/Booking');
 const Car = require('../models/Car');
 const Notification = require('../models/Notification');
 
+const badRequest = (message) => Object.assign(new Error(message), { status: 400, expose: true });
+
 const activeBookingQuery = () => ({
     $or: [
         { status: 'confirmed' },
@@ -13,21 +15,21 @@ const activeBookingQuery = () => ({
 const validateDates = (pickupAt, dropAt) => {
     const start = new Date(pickupAt);
     const end = new Date(dropAt);
-    if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) throw new Error('Valid pickup and drop time are required.');
-    if (start < new Date(Date.now() - 60000)) throw new Error('Pickup time cannot be in the past.');
+    if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) throw badRequest('Valid pickup and drop time are required.');
+    if (start < new Date(Date.now() - 60000)) throw badRequest('Pickup time cannot be in the past.');
     return { start, end };
 };
 
 const calculatePrice = (pickupAt, dropAt, hourlyPrice, withDriver) => {
     const { start, end } = validateDates(pickupAt, dropAt);
     const hours = Math.ceil((end - start) / 3600000);
-    if (!Number.isFinite(hours) || hours < 1) throw new Error('Drop time must be after pickup time.');
+    if (!Number.isFinite(hours) || hours < 1) throw badRequest('Drop time must be after pickup time.');
     const rentalAmount = hours * hourlyPrice;
     const driverCharge = withDriver ? Math.ceil(hours / 24) * 300 : 0;
     return { hours, rentalAmount, driverCharge, totalAmount: rentalAmount + driverCharge };
 };
 
-exports.quote = async (req, res) => {
+exports.quote = async (req, res, next) => {
     try {
         const car = await Car.findById(req.body.carId);
         if (!car) return res.status(404).json({ message: 'Car not found.' });
@@ -36,11 +38,11 @@ exports.quote = async (req, res) => {
         if (clash) return res.status(409).json({ message: 'Car is already booked for this time slot.' });
         res.json(calculatePrice(req.body.pickupAt, req.body.dropAt, car.price, req.body.withDriver));
     } catch (err) {
-        res.status(400).json({ message: err.message });
+        next(err);
     }
 };
 
-exports.createBooking = async (req, res) => {
+exports.createBooking = async (req, res, next) => {
     try {
         const car = await Car.findById(req.body.carId);
         if (!car) return res.status(404).json({ message: 'Car not found.' });
@@ -66,14 +68,14 @@ exports.createBooking = async (req, res) => {
         const order = await response.json();
         if (!response.ok) {
             await booking.deleteOne();
-            throw new Error(order.error?.description || 'Could not create payment order.');
+            throw Object.assign(new Error('Could not create payment order.'), { status: 502, expose: true });
         }
         booking.razorpayOrderId = order.id;
         await booking.save();
         await Notification.create({ user: req.user._id, type: 'booking', title: 'Booking started', message: 'Your payment order is ready. Complete payment to confirm the booking.', metadata: { bookingId: booking._id } });
         res.status(201).json({ booking, order, keyId: process.env.RAZORPAY_KEY_ID });
     } catch (err) {
-        res.status(400).json({ message: err.message });
+        next(err);
     }
 };
 
@@ -86,11 +88,11 @@ exports.verifyPayment = async (req, res) => {
     res.json({ message: 'Payment verified. Booking confirmed!', booking });
 };
 
-exports.getBookings = async (req, res) => {
+exports.getBookings = async (req, res, next) => {
     try {
         const query = req.user.isAdmin ? {} : { user: req.user._id };
         res.json(await Booking.find(query).populate('car', 'name image category').populate('user', 'name email phone').sort({ createdAt: -1 }));
     } catch (err) {
-        res.status(500).json({ message: err.message });
+        next(err);
     }
 };

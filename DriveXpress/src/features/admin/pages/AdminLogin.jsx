@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { API } from '../../../services/api';
 import './AdminLogin.css';
-
-const API = 'http://localhost:5000/api';
 
 function AdminLogin() {
   const navigate = useNavigate();

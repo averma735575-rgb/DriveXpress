@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { API } from '../../../services/api';
 import './ClientAuth.css';
-const API = 'http://localhost:5000/api';
 
 export function saveSession(token, user, remember) {
   localStorage.removeItem('token'); localStorage.removeItem('user');

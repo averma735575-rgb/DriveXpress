@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { API } from '../../services/api';
 import './Navbar.css';
-
-const API = 'http://localhost:5000/api';
 
 function Navbar({ category, setCategory }) {
   const location = useLocation();

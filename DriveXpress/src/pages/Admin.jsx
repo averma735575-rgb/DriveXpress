@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import CarImage from '../components/CarImage';
-
-const API = 'http://localhost:5000/api';
+import { API } from '../services/api';
 const headers = () => ({ 'Content-Type': 'application/json', Authorization: `Bearer ${localStorage.getItem('token')}` });
 
 function Admin() {
