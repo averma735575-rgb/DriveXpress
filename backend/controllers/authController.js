@@ -56,7 +56,7 @@ exports.registerUser = async (req, res, next) => {
         user.password = await bcrypt.hash(password, salt);
 
         await user.save();
-        res.status(201).json({ message: "Register successfully ho gaya! Ab aap login kar sakte hain." });
+        res.status(201).json({ message: 'Registration successful. You can now sign in.' });
     } catch (err) {
         next(err);
     }

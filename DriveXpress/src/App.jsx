@@ -18,26 +18,40 @@ import './App.css';
 function Home({ search, setSearch, category, sortLow, setSortLow }) {
   const [cars, setCars] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [carsError, setCarsError] = useState('');
   const [selectedCar, setSelectedCar] = useState(null);
   const [searchDraft, setSearchDraft] = useState(search);
   const [homepageBanner, setHomepageBanner] = useState('');
   const [offers, setOffers] = useState([]);
 
-  const fetchCars = async () => {
-    try {
-      const response = await fetch(`${API}/cars`);
-      setCars(await response.json());
-    } finally { setLoading(false); }
-  };
-
-  useEffect(() => { fetchCars(); }, []);
   useEffect(() => {
-    fetch(`${API}/site-settings`).then((response) => response.ok ? response.json() : {}).then((settings) => setHomepageBanner(settings.homepageBanner || '')).catch(() => {});
-    fetch(`${API}/offers`).then((response) => response.ok ? response.json() : []).then(setOffers).catch(() => {});
+    let ignore = false;
+    async function loadCars() {
+      try {
+        const response = await fetch(`${API}/cars`);
+        const data = await response.json().catch(() => null);
+        if (!response.ok) throw new Error(data?.message || 'Unable to load cars. Please try again.');
+        if (!Array.isArray(data)) throw new Error('The server returned an invalid car list.');
+        if (!ignore) {
+          setCars(data);
+          setCarsError('');
+        }
+      } catch (error) {
+        if (!ignore) setCarsError(error.message || 'Unable to load cars. Please try again.');
+      } finally {
+        if (!ignore) setLoading(false);
+      }
+    }
+    loadCars();
+    return () => { ignore = true; };
+  }, []);
+  useEffect(() => {
+    fetch(`${API}/site-settings`).then((response) => response.ok ? response.json() : {}).then((settings) => setHomepageBanner(settings?.homepageBanner || '')).catch(() => {});
+    fetch(`${API}/offers`).then((response) => response.ok ? response.json() : []).then((data) => setOffers(Array.isArray(data) ? data : [])).catch(() => {});
   }, []);
   useEffect(() => { setSearchDraft(search); }, [search]);
 
-  const filteredCars = useMemo(() => cars
+  const filteredCars = useMemo(() => (Array.isArray(cars) ? cars : [])
     .filter((car) => car.name.toLowerCase().includes(search.toLowerCase()))
     .filter((car) => category === 'All' || car.category === category)
     .sort((a, b) => sortLow ? a.price - b.price : 0), [cars, search, category, sortLow]);
@@ -45,8 +59,8 @@ function Home({ search, setSearch, category, sortLow, setSortLow }) {
   return <>
     <section className="hero" style={homepageBanner ? { backgroundImage: `linear-gradient(90deg, rgba(247,248,244,.92), rgba(247,248,244,.56)), url("${homepageBanner.replaceAll('"', '')}")`, backgroundSize: 'cover', backgroundPosition: 'center' } : undefined}>
       <span className="eyebrow">Safe rides. Simple prices.</span>
-      <h1>Apni pasand ki car,<br />apne schedule par.</h1>
-      <p>Hourly self-drive aur chauffeur rides — no hidden charges.</p>
+      <h1>Choose your car,<br />on your schedule.</h1>
+      <p>Hourly self-drive and chauffeur rides — no hidden charges.</p>
     </section>
     {offers.length > 0 && <section className="home-offers" aria-label="Current offers">{offers.map((offer) => <article className="home-offer" key={offer._id}>{offer.image && <img src={offer.image} alt=""/>}<div><span>DriveXpress offer</span><h2>{offer.title}</h2>{offer.description && <p>{offer.description}</p>}{offer.code && <code>{offer.code}</code>}</div></article>)}</section>}
     <section className="catalog" id="car-fleet">
@@ -57,9 +71,10 @@ function Home({ search, setSearch, category, sortLow, setSortLow }) {
         </label>
         <button className={sortLow ? 'sort-button active' : 'sort-button'} type="button" onClick={() => setSortLow(!sortLow)}>Price ↑</button>
       </form>
-      {loading ? <div className="empty">Cars load ho rahi hain...</div> :
+      {loading ? <div className="empty">Loading cars...</div> :
+        carsError ? <div className="empty" role="alert">{carsError}</div> :
         <div className="car-grid">{filteredCars.map((car) => <CarCard key={car._id} car={car} onBook={setSelectedCar} />)}</div>}
-      {!loading && !filteredCars.length && <div className="empty">Koi matching car nahi mili.</div>}
+      {!loading && !carsError && !filteredCars.length && <div className="empty">No matching cars found.</div>}
     </section>
     {selectedCar && <BookingModal car={selectedCar} onClose={() => setSelectedCar(null)} />}
   </>;

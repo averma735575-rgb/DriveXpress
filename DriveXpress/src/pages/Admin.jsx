@@ -24,15 +24,15 @@ function Admin() {
     });
   }, [user?.isAdmin]);
 
-  if (!user?.isAdmin) return <main className="admin-page"><div className="access-card"><h1>Admin access required</h1><p>Backend ke <code>ADMIN_EMAIL</code> se configured account se login karein.</p><Link to="/">← Back to cars</Link></div></main>;
+  if (!user?.isAdmin) return <main className="admin-page"><div className="access-card"><h1>Admin access required</h1><p>Sign in with the account configured by <code>ADMIN_EMAIL</code> on the backend.</p><Link to="/">← Back to cars</Link></div></main>;
 
   const addCar = async (event) => {
     event.preventDefault();
     const response = await fetch(`${API}/cars`, { method: 'POST', headers: headers(), body: JSON.stringify({ ...form, price: Number(form.price) }) });
-    const data = await response.json(); setMessage(response.ok ? 'Car live ho gayi!' : data.message);
+    const data = await response.json(); setMessage(response.ok ? 'Car added to the fleet.' : data.message);
     if (response.ok) { setForm({ name: '', price: '', image: '', category: 'SUV' }); load(); }
   };
-  const removeCar = async (id) => { if (!confirm('Is car ko remove karein?')) return; await fetch(`${API}/cars/${id}`, { method: 'DELETE', headers: headers() }); load(); };
+  const removeCar = async (id) => { if (!confirm('Remove this car?')) return; await fetch(`${API}/cars/${id}`, { method: 'DELETE', headers: headers() }); load(); };
 
   return <main className="admin-page">
     <div className="admin-title"><div><span className="eyebrow">Owner workspace</span><h1>Admin dashboard</h1></div><Link to="/">View website →</Link></div>

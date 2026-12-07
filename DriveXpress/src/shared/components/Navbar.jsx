@@ -25,7 +25,7 @@ function Navbar({ category, setCategory }) {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    if (!isLogin && form.password !== form.confirmPassword) return setMessage('Passwords match nahi ho rahe hain.');
+    if (!isLogin && form.password !== form.confirmPassword) return setMessage('Passwords do not match.');
     setSubmitting(true); setMessage('');
     try {
       const body = isLogin ? { email: form.email, password: form.password } : form;
@@ -36,7 +36,7 @@ function Navbar({ category, setCategory }) {
         localStorage.setItem('token', data.token); localStorage.setItem('user', JSON.stringify(data.user));
         setLoggedInUser(data.user); setShowModal(false);
       } else {
-        setIsLogin(true); setMessage('Account created. Ab login karein.'); setForm({ ...form, password: '', confirmPassword: '' });
+        setIsLogin(true); setMessage('Account created. Please sign in.'); setForm({ ...form, password: '', confirmPassword: '' });
       }
     } catch (error) { setMessage(error.message); } finally { setSubmitting(false); }
   };

@@ -50,14 +50,14 @@ function BookingModal({ car, onClose }) {
 
   const book = async () => {
     const token = localStorage.getItem('token') || sessionStorage.getItem('token');
-    if (!token) return setMessage('Booking ke liye pehle login karein.');
+    if (!token) return setMessage('Please sign in before booking.');
     setBusy(true);
     try {
       const response = await fetch(`${API}/bookings`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify({ carId: car._id, pickupAt, dropAt, pickupLocation, withDriver }) });
       const data = await response.json();
       if (!response.ok) throw new Error(data.message);
-      if (data.demoMode) { setMessage('Booking saved! Razorpay keys add karne par live payment enable hoga.'); return; }
-      if (!await loadRazorpay()) throw new Error('Payment window load nahi hua.');
+      if (data.demoMode) { setMessage('Booking saved! Add your Razorpay keys to enable live payments.'); return; }
+      if (!await loadRazorpay()) throw new Error('Unable to load the payment window.');
       new window.Razorpay({ key: data.keyId, amount: data.order.amount, currency: 'INR', name: 'DriveXpress', description: car.name, order_id: data.order.id,
         handler: async (payment) => {
           const verify = await fetch(`${API}/bookings/verify-payment`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify({ bookingId: data.booking._id, ...payment }) });

@@ -32,7 +32,7 @@ exports.addDummyCars = async (req, res) => {
 
         const results = await Promise.all(carsData.map(({ image, ...car }) => Car.updateOne({ name: car.name }, { $set: { image }, $setOnInsert: car }, { upsert: true })));
         const added = results.filter((result) => result.upsertedCount).length;
-        res.json({ message: `${added} nayi gaadiyan database mein add ho gayi!` });
+        res.json({ message: `${added} new cars added to the database.` });
     } catch (err) {
         res.status(500).json({ error: err.message });
     }

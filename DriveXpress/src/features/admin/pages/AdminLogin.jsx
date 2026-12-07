@@ -55,7 +55,7 @@ function AdminLogin() {
       <div className="admin-login-heading"><span>Secure access</span><h1>Admin sign in</h1><p>Use your authorized administrator account to continue.</p></div>
       <form onSubmit={submit}>
         <label>Email address<input type="email" autoComplete="username" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="name@company.com" required /></label>
-        <label>Password<input name="adminPassword" type={showPassword ? 'text' : 'password'} autoComplete="new-password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Enter your current admin password" required /></label>
+        <label>Password<input name="adminPassword" type={showPassword ? 'text' : 'password'} autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Enter your current admin password" required /></label>
         <div className="admin-login-options"><label className="admin-login-check"><input type="checkbox" checked={showPassword} onChange={(event)=>setShowPassword(event.target.checked)}/>Show password</label><label className="admin-login-check"><input type="checkbox" checked={rememberMe} onChange={(event)=>setRememberMe(event.target.checked)}/>Remember me</label></div>
         {needsTwoFactor && <label>Authenticator code<input inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" value={twoFactorCode} onChange={(event)=>setTwoFactorCode(event.target.value)} placeholder="6-digit code" required /></label>}
         {error && <p className="admin-login-error" role="alert">{error}</p>}
