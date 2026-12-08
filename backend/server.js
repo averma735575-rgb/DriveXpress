@@ -7,7 +7,10 @@ require('dotenv').config({ path: path.join(__dirname, '.env') });
 const app = express();
 mongoose.set('bufferCommands', false);
 const allowedOrigins = new Set(
-  (process.env.CORS_ORIGINS || '').split(',').map((origin) => origin.trim().replace(/\/+$/, '')).filter(Boolean),
+  [
+    'https://drive-xpress.vercel.app',
+    ...(process.env.CORS_ORIGINS || '').split(','),
+  ].map((origin) => origin.trim().replace(/\/+$/, '')).filter(Boolean),
 );
 
 // Middlewares

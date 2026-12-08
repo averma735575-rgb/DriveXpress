@@ -23,7 +23,7 @@ function Footer({ onSelectCategory }) {
         <Link to="/about">About Us</Link>
         <Link to="/contact">Contact Us</Link>
         <Link to="/">Browse cars</Link>
-        <Link to="/admin/dashboard">Admin dashboard</Link>
+        <Link to="/admin/login">Admin Portal</Link>
       </nav>
 
       <nav className="footer-column" aria-label="Car categories">

@@ -92,9 +92,9 @@ function Navbar({ category, setCategory }) {
           </div>}
         </div>
         <Link className={location.pathname === '/contact' ? 'nav-link active' : 'nav-link'} to="/contact">Contact Us</Link>
+        <Link className={location.pathname.startsWith('/admin') ? 'nav-link active' : 'nav-link'} to={loggedInUser?.isAdmin ? '/admin/dashboard' : '/admin/login'}>Admin Portal</Link>
       </div>
       <div className="nav-buttons">
-        {loggedInUser?.isAdmin && <Link className="admin-link" to="/admin/dashboard">Dashboard</Link>}
         {loggedInUser ? <div className="profile-menu-wrap">
           <button className="profile-menu-trigger" type="button" aria-expanded={profileOpen} onClick={()=>setProfileOpen(!profileOpen)}>
             {loggedInUser.profilePicture?<img src={loggedInUser.profilePicture} alt=""/>:<span className="profile-avatar-fallback">{(loggedInUser.name||'C').slice(0,1).toUpperCase()}</span>}
