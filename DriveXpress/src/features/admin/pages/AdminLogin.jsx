@@ -31,8 +31,8 @@ function AdminLogin() {
       const result = await response.json().catch(() => ({}));
       if (!response.ok) {
         if (result.twoFactorRequired) setNeedsTwoFactor(true);
-        const message = result.message === 'Galat Email ya Password!'
-          ? 'Email or password is incorrect. Clear any saved browser password and enter the current admin password.'
+        const message = result.message === 'Invalid email or password.'
+          ? 'Invalid email or password. Check that you are using the current admin password.'
           : result.message || 'Unable to sign in.';
         throw new Error(message);
       }

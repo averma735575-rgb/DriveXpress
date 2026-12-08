@@ -5,6 +5,7 @@ const SecurityAuditLog = require('../models/SecurityAuditLog');
 const UserSession = require('../models/UserSession');
 const crypto = require('crypto');
 const { issueOtp, consumeOtp } = require('../services/verification');
+const INVALID_CREDENTIALS_MESSAGE = 'Invalid email or password.';
 
 function decodeSecret(value) {
     const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
@@ -68,12 +69,12 @@ exports.loginUser = async (req, res, next) => {
     try {
         if (!email || !password) return res.status(400).json({ message: 'Email and password are required.' });
         const user = await User.findOne({ email: email.trim().toLowerCase() });
-        if (!user) return res.status(400).json({ message: "Galat Email ya Password!" });
+        if (!user) return res.status(400).json({ message: INVALID_CREDENTIALS_MESSAGE });
 
         if (user.isActive === false) return res.status(403).json({ message: 'This account has been deactivated.' });
 
         const isMatch = await bcrypt.compare(password, user.password);
-        if (!isMatch) return res.status(400).json({ message: "Galat Email ya Password!" });
+        if (!isMatch) return res.status(400).json({ message: INVALID_CREDENTIALS_MESSAGE });
         if (user.isAdmin && user.twoFactorEnabled) {
             let secret = '';
             try { secret = decryptTotpSecret(user.twoFactorSecret); } catch { return res.status(503).json({ message: 'Administrator two-factor configuration needs recovery.' }); }

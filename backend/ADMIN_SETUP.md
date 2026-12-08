@@ -1,8 +1,7 @@
 # Administrator setup
 
-1. Copy `.env.example` to `.env` and set `JWT_SECRET` to a unique random secret. Set `ADMIN_EMAIL` to the account that should administer this deployment. Keep `.env` private and out of source control.
-2. Start the backend and register the administrator account through the normal account flow using that email.
-3. Stop the backend and run `node scripts/promote-admin.js` from the `backend` directory. The script grants the administrator role to the existing account configured by `ADMIN_EMAIL`.
-4. Start the backend again and sign in with that account. Open `/admin/dashboard`.
+1. In the private `backend/.env`, set `MONGO_URI` to the Atlas URI for the app database (this project uses `/DriveXpress`), `JWT_SECRET` to a unique random secret, `ADMIN_EMAIL` to the administrator's email, and `ADMIN_PASSWORD` to a strong password of 10-128 characters. Keep `.env` out of source control.
+2. From the `backend` directory, run `node scripts/seed-admin.js`. This creates the administrator if it does not exist, or promotes the matching account and resets its password.
+3. Start the backend and sign in with `ADMIN_EMAIL` and `ADMIN_PASSWORD`. Open `/admin/dashboard`.
 
 Public registration never grants administrator privileges. Do not place secrets in the frontend environment or website settings.
