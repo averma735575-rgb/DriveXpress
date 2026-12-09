@@ -19,7 +19,7 @@ exports.addDummyCars = async (req, res) => {
     try {
         const carsData = [
             { name: "Mahindra Thar (4x4)", price: 400, image: "https://stimg.cardekho.com/images/car-images/930x620/Mahindra/Thar/6723/1723640626958/221_Rage-Red_9e0100.jpg?tr=w-898", category: "SUV" },
-            { name: "Tata Nexon EV", price: 300, image: "https://cars.tatamotors.bt/images/Features-M.jpg", category: "EV" },
+            { name: "Tata Nexon EV", price: 300, image: "/cars/tata-nexon-ev.png", category: "EV" },
             { name: "Hyundai Creta", price: 250, image: "https://stimg.cardekho.com/images/cms/carnewsimages/editorimages/65a7bdc888f7b.jpg", category: "SUV" },
             { name: "Maruti Swift", price: 150, image: "https://imgd-ct.aeplcdn.com/1280x720/n/cw/ec/159099/swift-exterior-left-front-three-quarter-26.jpeg?isig=0&q=80", category: "Hatchback" },
             { name: "Toyota Fortuner", price: 500, image: "https://imgd-ct.aeplcdn.com/1056x660/n/cw/ec/204616/fortuner-front-view.jpeg?isig=0&q=80", category: "SUV" },

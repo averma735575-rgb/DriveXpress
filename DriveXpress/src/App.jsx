@@ -4,7 +4,6 @@ import Navbar from './shared/components/Navbar';
 import CarCard from './features/cars/components/CarCard';
 import BookingModal from './features/cars/components/BookingModal';
 import AdminDashboard from './features/admin/pages/AdminDashboard';
-import AdminLogin from './features/admin/pages/AdminLogin';
 import ClientLogin from './features/auth/pages/ClientLogin';
 import ClientRegister from './features/auth/pages/ClientRegister';
 import Recovery from './features/auth/pages/Recovery';
@@ -23,6 +22,7 @@ function Home({ search, setSearch, category, sortLow, setSortLow }) {
   const [searchDraft, setSearchDraft] = useState(search);
   const [homepageBanner, setHomepageBanner] = useState('');
   const [offers, setOffers] = useState([]);
+  const [heroSaved, setHeroSaved] = useState(false);
 
   useEffect(() => {
     let ignore = false;
@@ -56,11 +56,36 @@ function Home({ search, setSearch, category, sortLow, setSortLow }) {
     .filter((car) => category === 'All' || car.category === category)
     .sort((a, b) => sortLow ? a.price - b.price : 0), [cars, search, category, sortLow]);
 
+  const shareVehicle = async () => {
+    const shareData = { title: 'DriveXpress', text: 'Explore premium rides on DriveXpress.', url: window.location.href };
+    try {
+      if (navigator.share) await navigator.share(shareData);
+      else await navigator.clipboard.writeText(window.location.href);
+    } catch {}
+  };
+
   return <>
-    <section className="hero" style={homepageBanner ? { backgroundImage: `linear-gradient(90deg, rgba(247,248,244,.92), rgba(247,248,244,.56)), url("${homepageBanner.replaceAll('"', '')}")`, backgroundSize: 'cover', backgroundPosition: 'center' } : undefined}>
-      <span className="eyebrow">Safe rides. Simple prices.</span>
-      <h1>Choose your car,<br />on your schedule.</h1>
-      <p>Hourly self-drive and chauffeur rides — no hidden charges.</p>
+    <section className="hero">
+      <div className="hero-copy">
+        <span className="eyebrow">Your journey. Your rules.</span>
+        <h1>Drive your way.<br />On your<br className="hero-mobile-break" /> terms.</h1>
+        <p>Premium self-drive and chauffeur rides at transparent hourly prices.</p>
+        <div className="hero-actions">
+          <a className="hero-primary" href="#car-fleet">Explore Cars <span aria-hidden="true">→</span></a>
+          <a className="hero-secondary" href="/about">How it works</a>
+        </div>
+      </div>
+      <div className="hero-visual">
+        <div className="hero-visual-actions" aria-label="Vehicle actions">
+          <button type="button" aria-label="Share vehicle" onClick={shareVehicle}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m0 0L7.5 7.5M12 3l4.5 4.5"/><path d="M5 10v9h14v-9"/></svg>
+          </button>
+          <button className={heroSaved ? 'saved' : ''} type="button" aria-label={heroSaved ? 'Remove featured vehicle from saved items' : 'Save featured vehicle'} onClick={() => setHeroSaved(!heroSaved)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11a1.5 1.5 0 0 1 1.5 1.5v16l-7-4-7 4V5a1.5 1.5 0 0 1 1.5-1.5Z"/></svg>
+          </button>
+        </div>
+        <img src={homepageBanner || '/about-hero.webp'} alt="Premium SUV ready for a DriveXpress journey" />
+      </div>
     </section>
     {offers.length > 0 && <section className="home-offers" aria-label="Current offers">{offers.map((offer) => <article className="home-offer" key={offer._id}>{offer.image && <img src={offer.image} alt=""/>}<div><span>DriveXpress offer</span><h2>{offer.title}</h2>{offer.description && <p>{offer.description}</p>}{offer.code && <code>{offer.code}</code>}</div></article>)}</section>}
     <section className="catalog" id="car-fleet">
@@ -100,7 +125,7 @@ function App() {
 
   if (location.pathname.startsWith('/admin')) return <Routes>
     <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />
-    <Route path="/admin/login" element={<AdminLogin />} />
+    <Route path="/admin/login" element={<ClientLogin />} />
     <Route path="/admin/dashboard" element={<AdminDashboard />} />
     <Route path="*" element={<Navigate to="/admin/login" replace />} />
   </Routes>;

@@ -1,10 +1,10 @@
 const env = import.meta.env;
 
 export const contactDetails = {
-  whatsapp: env.VITE_COMPANY_WHATSAPP?.trim() || '',
-  phone: env.VITE_COMPANY_PHONE?.trim() || '',
-  email: env.VITE_COMPANY_EMAIL?.trim() || '',
-  address: env.VITE_COMPANY_ADDRESS?.trim() || '',
+  whatsapp: env.VITE_COMPANY_WHATSAPP?.trim() || '+917355751455',
+  phone: env.VITE_COMPANY_PHONE?.trim() || '7355751455',
+  email: env.VITE_COMPANY_EMAIL?.trim() || '2024anujverma@gmail.com',
+  address: env.VITE_COMPANY_ADDRESS?.trim() || 'Block C, Mishal Garhi, Govindpuram, Ghaziabad, Uttar Pradesh 201013',
   mapsUrl: env.VITE_COMPANY_MAPS_URL?.trim() || '',
 };
 

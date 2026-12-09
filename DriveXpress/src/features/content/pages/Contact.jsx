@@ -28,6 +28,7 @@ function ContactCard({ method }) {
 
 function Contact() {
   const [settings, setSettings] = useState({});
+  const [showMap, setShowMap] = useState(false);
   const [form, setForm] = useState({ fullName: '', email: '', phone: '', subject: '', message: '' });
   const [status, setStatus] = useState({ type: '', text: '' });
   const [submitting, setSubmitting] = useState(false);
@@ -108,7 +109,9 @@ function Contact() {
 
         <section className="contact-location-panel">
           <div className="contact-section-title"><span className="contact-eyebrow">Visit us</span><h2>Our Location</h2></div>
-          {links.mapEmbed ? <iframe className="contact-map" title="DriveXpress office location" src={links.mapEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /> : <div className="contact-map contact-map-empty"><ContactIcon type="pin"/><p>Office location has not been configured yet.</p></div>}
+          {showMap && links.mapEmbed
+            ? <iframe className="contact-map" title="DriveXpress office location" src={links.mapEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+            : <div className="contact-map contact-map-empty"><ContactIcon type="pin"/><p>{details.address ? 'Load this address in Maps to view the location.' : 'Office location has not been configured yet.'}</p>{details.address && <button className="contact-map-load" type="button" onClick={() => setShowMap(true)}>Show Map</button>}</div>}
           <div className="contact-location-footer">
             <p><ContactIcon type="pin"/><span>{details.address || 'Verified office address not configured'}</span></p>
             {links.maps ? <a href={links.maps} target="_blank" rel="noreferrer">Get Directions <span aria-hidden="true">↗</span></a> : <button type="button" disabled>Get Directions</button>}

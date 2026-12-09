@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { API } from '../../services/api';
+import { contactDetails } from '../config/contact';
 import './Footer.css';
 
 const categories = ['SUV', 'EV', 'Sedan', 'Hatchback'];
@@ -8,6 +9,10 @@ const categories = ['SUV', 'EV', 'Sedan', 'Hatchback'];
 function Footer({ onSelectCategory }) {
   const [settings, setSettings] = useState({});
   useEffect(() => { fetch(`${API}/site-settings`).then((response) => response.ok ? response.json() : {}).then(setSettings).catch(() => {}); }, []);
+  const phone = settings.contactPhone || contactDetails.phone;
+  const email = settings.contactEmail || contactDetails.email;
+  const whatsapp = settings.contactWhatsApp || contactDetails.whatsapp;
+  const address = settings.officeAddress || contactDetails.address;
   return <footer className="site-footer">
     <div className="footer-main">
       <section className="footer-brand" id="about-us">
@@ -39,11 +44,10 @@ function Footer({ onSelectCategory }) {
 
       <section className="footer-column footer-locations" id="contact-us">
         <h2>Contact</h2>
-        <p className="footer-contact-label">Service locations</p>
-        {['Ayodhya', 'Gorakhpur', 'Lucknow'].map((city) => <span className="footer-location" key={city}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></svg>
-          {city}
-        </span>)}
+        <a className="footer-contact-link" href={`tel:${phone.replace(/[^+\d]/g, '')}`}>{phone}</a>
+        <a className="footer-contact-link" href={`mailto:${email}`}>{email}</a>
+        {whatsapp && <a className="footer-contact-link" href={`https://wa.me/${whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noreferrer">WhatsApp: {whatsapp}</a>}
+        <p className="footer-contact-address">{address}</p>
       </section>
     </div>
 

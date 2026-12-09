@@ -15,7 +15,7 @@ const benefits = [
 
 const carCategories = [
   { name: 'SUV', model: 'Hyundai Creta', image: 'https://stimg.cardekho.com/images/cms/carnewsimages/editorimages/65a7bdc888f7b.jpg' },
-  { name: 'EV', model: 'Tata Nexon EV', image: 'https://cars.tatamotors.bt/images/Features-M.jpg' },
+  { name: 'EV', model: 'Tata Nexon EV', image: '/cars/tata-nexon-ev.png' },
   { name: 'Sedan', model: 'Honda City', image: 'https://cdn-s3.autocarindia.com/Honda/City/_AAB1926.JPG?w=1200' },
   { name: 'Hatchback', model: 'Hyundai i20', image: '/cars/hyundai-i20.jpeg' },
 ];

@@ -8,6 +8,7 @@ function Navbar({ category, setCategory }) {
   const navigate = useNavigate();
   const [categoryOpen, setCategoryOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [logoUrl, setLogoUrl] = useState('');
   const [showModal, setShowModal] = useState(false);
   const [isLogin, setIsLogin] = useState(true);
@@ -20,7 +21,7 @@ function Navbar({ category, setCategory }) {
 
   useEffect(() => { fetch(`${API}/site-settings`).then((response) => response.ok ? response.json() : {}).then((settings) => setLogoUrl(settings.logoUrl || '')).catch(() => {}); }, []);
 
-  const openAuth = (login) => { setIsLogin(login); setMessage(''); setShowModal(false); navigate(login ? '/login' : '/register'); };
+  const openAuth = (login) => { setIsLogin(login); setMessage(''); setShowModal(false); setMobileMenuOpen(false); navigate(login ? '/login' : '/register'); };
   const update = (event) => setForm({ ...form, [event.target.name]: event.target.value });
 
   const handleSubmit = async (event) => {
@@ -69,11 +70,14 @@ function Navbar({ category, setCategory }) {
   };
 
   return <>
-    <nav className="navbar">
+    <nav className={`navbar${mobileMenuOpen ? ' mobile-menu-open' : ''}`}>
       <Link className="logo" to="/" aria-label="DriveXpress home"><img src={logoUrl || '/drivexpress-speed-logo.png'} alt="DriveXpress" /></Link>
-      <div className="primary-links">
-        <Link className={location.pathname === '/' ? 'nav-link active' : 'nav-link'} to="/">Home</Link>
-        <Link className={location.pathname === '/about' ? 'nav-link active' : 'nav-link'} to="/about">About Us</Link>
+      <button className="mobile-menu-toggle" type="button" aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={mobileMenuOpen} aria-controls="primary-navigation" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+        <svg viewBox="0 0 24 24" aria-hidden="true">{mobileMenuOpen ? <path d="m6 6 12 12M18 6 6 18"/> : <path d="M4 6h16M4 12h16M4 18h16"/>}</svg>
+      </button>
+      <div className="primary-links" id="primary-navigation">
+        <Link className={location.pathname === '/' ? 'nav-link active' : 'nav-link'} to="/" onClick={() => setMobileMenuOpen(false)}>Home</Link>
+        <Link className={location.pathname === '/about' ? 'nav-link active' : 'nav-link'} to="/about" onClick={() => setMobileMenuOpen(false)}>About Us</Link>
         <div className="category-nav" onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setCategoryOpen(false); }}>
           <button className={`nav-link category-trigger${categoryOpen ? ' open' : ''}`} type="button" aria-expanded={categoryOpen} aria-haspopup="true" onClick={() => setCategoryOpen(!categoryOpen)}>
             Car Category <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" /></svg>
@@ -85,14 +89,13 @@ function Navbar({ category, setCategory }) {
               { label: 'EV', value: 'EV', icon: 'bolt' },
               { label: 'Sedan', value: 'Sedan', icon: 'car' },
               { label: 'Hatchback', value: 'Hatchback', icon: 'car' },
-            ].map((item) => <button key={item.value} className={category === item.value ? 'selected' : ''} type="button" onClick={() => { setCategory(item.value); setCategoryOpen(false); navigate('/'); }}>
+            ].map((item) => <button key={item.value} className={category === item.value ? 'selected' : ''} type="button" onClick={() => { setCategory(item.value); setCategoryOpen(false); setMobileMenuOpen(false); navigate('/'); }}>
               {item.icon === 'grid' ? <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg> : item.icon === 'bolt' ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-13h-7l1-7Z"/></svg> : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15v-3l2-5h12l4 5v3h-2a2 2 0 0 1-4 0H9a2 2 0 0 1-4 0H3Z"/><path d="M5 7 7 4h9l2 3M4 12h16"/></svg>}
               <span>{item.label}</span>
             </button>)}
           </div>}
         </div>
-        <Link className={location.pathname === '/contact' ? 'nav-link active' : 'nav-link'} to="/contact">Contact Us</Link>
-        <Link className={location.pathname.startsWith('/admin') ? 'nav-link active' : 'nav-link'} to={loggedInUser?.isAdmin ? '/admin/dashboard' : '/admin/login'}>Admin Portal</Link>
+        <Link className={location.pathname === '/contact' ? 'nav-link active' : 'nav-link'} to="/contact" onClick={() => setMobileMenuOpen(false)}>Contact Us</Link>
       </div>
       <div className="nav-buttons">
         {loggedInUser ? <div className="profile-menu-wrap">
